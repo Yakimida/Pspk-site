@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пензенский социально-педагогический колледж | ГАПОУ ПО ПСПК</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-title">ГАПОУ ПО ПСПК</span>
+                <span class="logo-subtitle">Социально-педагогический колледж</span>
+            </div>
+            
+            <!-- Иконка бургер-меню для телефонов -->
+            <input type="checkbox" id="menu-toggle" class="menu-toggle-input">
+            <label for="menu-toggle" class="burger-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+                        <!-- Навигация на ГЛАВНОЙ (index.html) -->
+            <nav class="nav-bar">
+                <ul class="menu-level-1">
+                    <li><a href="./index.html">Главная</a></li>
+                    <li>
+                        <a href="#">Сведения о колледже</a>
+                        <ul class="menu-level-2">
+                            <li><a href="./docs.html">Документы и Устав</a></li>
+                            <li><a href="#faq-section">Вопрос-Ответ</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#main-footer">Контакты</a></li>
+                </ul>
+            </nav>
+    </header>
+
+    <main class="content-hero">
+        <span class="badge">ФП «Профессионалитет»</span>
+        <h1>Пензенский социально-педагогический колледж</h1>
+        <p>Старт твоей успешной карьеры в образовании, спорте и туризме.</p>
+        <div class="cta-buttons">
+            <a href="#rules" class="btn-primary">Подать документы</a>
+            <a href="specialties.html" class="btn-secondary">Узнать специальности</a>
+        </div>
+    </main>
+    <!-- Подвал сайта с контактами и картой -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <!-- Левая колонка: Реквизиты -->
+            <div class="footer-info">
+                <h3>ГАПОУ ПО ПСПК</h3>
+                <p class="footer-desc">Пензенский социально-педагогический колледж ведет подготовку специалистов нового поколения для сферы образования, физической культуры и туризма.</p>
+                <ul class="contacts-list">
+                    <li>📍 440026, г. Пенза, ул. Красная, д. 54а</li>
+                    <li>📞 Приемная комиссия: +7 (8412) 56-25-34</li>
+                    <li>✉️ E-mail: pspk_penza@mail.ru</li>
+                </ul>
+            </div>
+
+            <!-- Правая колонка: Интерактивная карта -->
+            <div class="footer-map-box">
+                <h4>Наше расположение</h4>
+                <div class="map-responsive">
+                    <!-- Официальный конструктор Яндекс.Карт с адресом ПСПК на Красной -->
+                    <iframe src="https://yandex.ru" width="100%" height="250" frameborder="0" allowfullscreen="true" style="position:relative;"></iframe>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ГАПОУ ПО ПСПК. Все права защищены. Разработано для университета Пензы.</p>
+        </div>
+    </footer>
+</body>
+</html>

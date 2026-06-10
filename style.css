@@ -1,0 +1,389 @@
+/* Современные CSS переменные для легкой смены палитры */
+:root {
+    --primary-color: #1e3a8a; /* Строгий университетский синий */
+    --accent-color: #2563eb;  /* Яркий акцентный синий */
+    --text-dark: #0f172a;     /* Цвет текста */
+    --text-muted: #64748b;    /* Серый для подзаголовков */
+    --bg-white: #ffffff;
+    --bg-hover: #f8fafc;
+    --border-color: rgba(15, 23, 42, 0.06);
+    --shadow-header: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+    --shadow-dropdown: 0 12px 30px -4px rgba(15, 23, 42, 0.1);
+}
+
+/* Обнуление базовых стилей браузера */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: #f8fafc;
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   АДАПТИВНАЯ ШАПКА САЙТА И МЕНЮ-ПОЛОСКА
+   ========================================================================== */
+.main-header {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-color);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-header);
+}
+
+.header-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    height: 72px;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    z-index: 1010;
+}
+
+.logo-title {
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    letter-spacing: -0.5px;
+}
+
+.logo-subtitle {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 1px;
+}
+
+/* Железобетонно скрываем технический чекбокс везде */
+.menu-toggle-input {
+    display: none !important;
+    visibility: hidden;
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+.burger-btn {
+    display: none;
+}
+
+/* ДЕСКТОПНАЯ НАВИГАЦИЯ (ПК) */
+.nav-bar {
+    height: 100%;
+}
+
+.menu-level-1 {
+    display: flex;
+    list-style: none;
+    height: 100%;
+}
+
+.menu-level-1 > li {
+    position: relative;
+    height: 100%;
+}
+
+.menu-level-1 > li > a {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    height: 100%;
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.menu-level-1 > li:hover > a {
+    color: var(--accent-color);
+}
+
+/* Выпадающие меню отдельно для каждого пункта на ПК */
+.menu-level-2 {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--bg-white);
+    min-width: 260px;
+    list-style: none;
+    border-radius: 0 0 12px 12px;
+    border: 1px solid var(--border-color);
+    border-top: none;
+    box-shadow: var(--shadow-dropdown);
+    padding: 8px 0;
+}
+
+.menu-level-1 > li:hover .menu-level-2 {
+    display: block;
+    animation: slideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menu-level-2 a {
+    display: block;
+    padding: 12px 20px;
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.menu-level-2 a:hover {
+    background-color: var(--bg-hover);
+    color: var(--accent-color);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   КОНТЕНТНАЯ ЧАСТЬ ГЛАВНОЙ СТРАНИЦЫ (ВИТРИНА)
+   ========================================================================== */
+.content-hero {
+    margin-top: 72px;
+    min-height: calc(100vh - 72px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at 50% 30%, #eff6ff 0%, #f8fafc 70%);
+    padding: 40px 24px;
+}
+
+.badge {
+    background-color: #dbeafe;
+    color: var(--accent-color);
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.content-hero h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    max-width: 800px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+}
+
+.content-hero p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin-bottom: 32px;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 16px;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-primary { background-color: var(--accent-color); color: var(--bg-white); }
+.btn-primary:hover { background-color: #1d4ed8; transform: translateY(-1px); }
+.btn-secondary { background-color: var(--bg-white); color: var(--text-dark); border: 1px solid rgba(15, 23, 42, 0.12); }
+.btn-secondary:hover { background-color: var(--bg-hover); }
+
+/* СЕКЦИЯ FAQ (АККОРДЕОН) */
+.faq-section {
+    padding: 60px 24px 80px 24px;
+    background-color: #f8fafc;
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-container h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.faq-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.faq-item {
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+.faq-item summary {
+    padding: 20px 24px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-item summary::after {
+    content: '+';
+    font-size: 1.5rem;
+    color: var(--accent-color);
+    transition: transform 0.2s ease;
+}
+
+.faq-item[open] summary::after { transform: rotate(45deg); }
+
+.faq-answer { padding: 0 24px 20px 24px; }
+.faq-answer p { font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); }
+
+/* ==========================================================================
+   ПОДВАЛ САЙТА (ФУТЕР)
+   ========================================================================== */
+.main-footer {
+    background-color: #0f172a;
+    color: #cbd5e1;
+    padding: 60px 24px 20px 24px;
+}
+
+.footer-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.footer-info { flex: 1; max-width: 500px; }
+.footer-info h3 { color: #ffffff; font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; }
+.footer-desc { font-size: 0.95rem; line-height: 1.6; color: #94a3b8; margin-bottom: 24px; }
+.contacts-list { list-style: none; }
+.contacts-list li { font-size: 0.95rem; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+
+.footer-map-box { flex: 1; max-width: 600px; width: 100%; }
+.footer-map-box h4 { color: #ffffff; font-size: 1.1rem; font-weight: 600; margin-bottom: 16px; }
+.map-responsive { overflow: hidden; border-radius: 12px; }
+
+.footer-bottom {
+    max-width: 1280px;
+    margin: 40px auto 0 auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+/* ==========================================================================
+   ОБЩАЯ МОБИЛЬНАЯ АДАПТИВНОСТЬ (ЭКРАНЫ МЕНЬШЕ 992px)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .burger-btn {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 24px;
+        height: 18px;
+        cursor: pointer;
+        z-index: 1010;
+    }
+
+    .burger-btn span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background-color: var(--text-dark);
+        border-radius: 2px;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .nav-bar {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        max-width: 320px;
+        height: 100vh;
+        background-color: var(--bg-white);
+        box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+        padding: 90px 24px 40px 24px;
+        transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        overflow-y: auto;
+    }
+
+    .menu-level-1 { flex-direction: column; height: auto; }
+    .menu-level-1 > li { height: auto; width: 100%; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); }
+    .menu-level-1 > li > a { padding: 12px 0; font-size: 1.1rem; font-weight: 600; justify-content: space-between; }
+
+    .menu-level-2 {
+        display: block;
+        position: static;
+        box-shadow: none;
+        border: none;
+        padding: 0 0 12px 12px;
+        background-color: transparent;
+    }
+
+    .menu-level-2 a { padding: 8px 0; color: var(--text-muted); font-size: 0.95rem; }
+
+    .menu-toggle-input:checked ~ .nav-bar { right: 0; }
+    .menu-toggle-input:checked ~ .burger-btn span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .menu-toggle-input:checked ~ .burger-btn span:nth-child(2) { opacity: 0; }
+    .menu-toggle-input:checked ~ .burger-btn span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    .footer-container { flex-direction: column; gap: 40px; }
+    .footer-info, .footer-map-box { max-width: 100%; }
+}
+
+@media (max-width: 576px) {
+    .content-hero h1 { font-size: 1.85rem; }
+    .cta-buttons { flex-direction: column; width: 100%; max-width: 280px; }
+    .btn-primary, .btn-secondary { text-align: center; width: 100%; }
+/* Железобетонный фикс клика по ссылкам в мобильном меню */
+.menu-level-1 a {
+    position: relative;
+    z-index: 1050 !important; /* Выносим ссылки на самый верхний слой */
+    cursor: pointer;
+    display: flex;
+    width: 100%;
+}

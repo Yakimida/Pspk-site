@@ -1,0 +1,190 @@
+/* ==========================================================================
+   ОТДЕЛЬНЫЕ СТИЛИ ЧИСТО ДЛЯ СТРАНИЦЫ ДОКУМЕНТОВ (DOCS.HTML)
+   ========================================================================== */
+
+/* Контейнер страницы — делает отступ сверху, чтобы текст не уезжал под шапку */
+main.docs-page {
+    display: block;
+    margin-top: 72px; /* Высота нашей фиксированной шапки */
+    padding: 40px 24px;
+    background-color: #f8fafc;
+    min-height: calc(100vh - 72px);
+    box-sizing: border-box;
+}
+
+.docs-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Красивый аккуратный заголовок */
+.page-title {
+    margin-bottom: 32px;
+}
+
+.page-title h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1e3a8a; /* Тот самый синий из главной страницы */
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.page-title p {
+    color: #64748b;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Макет: слева список, справа плеер документов (для ПК) */
+.docs-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 32px;
+    align-items: start;
+}
+
+.docs-category {
+    margin-bottom: 32px;
+}
+
+.docs-category h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+/* КАРТОЧКА ДОКУМЕНТА (Вместо уехавших строчек) */
+.doc-item {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 16px;
+    border: 1px solid rgba(15, 23, 42, 0.05);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.doc-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.04);
+}
+
+.doc-icon {
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.doc-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.doc-info h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #0f172a;
+    line-height: 1.4;
+}
+
+.doc-info p {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+/* Кнопка "Открыть PDF" (Вместо убогих синих ссылок) */
+.btn-doc-view {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 10px 20px;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.15s ease;
+    border: 1px solid rgba(15, 23, 42, 0.05);
+}
+
+.btn-doc-view:hover {
+    background-color: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+}
+
+/* Окно предпросмотра для ПК */
+.preview-sticky-box {
+    position: sticky;
+    top: 96px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
+}
+
+.preview-sticky-box h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #0f172a;
+}
+
+.preview-window {
+    background-color: #f8fafc;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    height: 480px;
+}
+
+.preview-tip {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 10px;
+    line-height: 1.4;
+}
+
+/* АДАПТИВНОСТЬ ДЛЯ СМАРТФОНОВ И ПЛАНШЕТОВ */
+@media (max-width: 992px) {
+    main.docs-page {
+        padding: 24px 16px;
+    }
+
+    .docs-layout {
+        grid-template-columns: 1fr; /* Схлопываем в одну колонку */
+        gap: 0;
+    }
+    
+    /* Скрываем тяжелый iframe-плеер на телефонах, чтобы не ломать экран */
+    .docs-preview-sidebar {
+        display: none !important;
+    }
+
+    .page-title h1 {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .doc-item {
+        padding: 16px;
+    }
+    /* Кнопка на весь экран мобилки, чтобы удобно нажимать пальцем */
+    .btn-doc-view {
+        display: block;
+        text-align: center;
+        width: 100%;
+    }
+}
